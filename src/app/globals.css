@@ -1,0 +1,123 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 220 27% 97%; /* Catppuccin Latte Base */
+    --foreground: 232 16% 38%; /* Catppuccin Latte Text */
+    --card: 220 26% 95%; /* Catppuccin Latte Mantle */
+    --card-foreground: 232 16% 38%;
+    --popover: 220 26% 95%;
+    --popover-foreground: 232 16% 38%;
+    --primary: 258 70% 78%; /* Catppuccin Lavender */
+    --primary-foreground: 232 16% 38%;
+    --secondary: 220 25% 92%;
+    --secondary-foreground: 232 16% 38%;
+    --muted: 220 25% 92%;
+    --muted-foreground: 232 16% 50%;
+    --accent: 25 84% 74%; /* Catppuccin Peach */
+    --accent-foreground: 232 16% 38%;
+    --destructive: 3 74% 65%; /* Catppuccin Red */
+    --destructive-foreground: 220 27% 97%;
+    --border: 220 25% 92%; /* Catppuccin Crust */
+    --input: 220 25% 92%;
+    --ring: 258 70% 78%;
+    --radius: 1.5rem; /* 2xl */
+    --chart-1: 258 70% 78%; /* Lavender */
+    --chart-2: 170 60% 65%; /* Teal */
+    --chart-3: 25 84% 74%; /* Peach */
+    --chart-4: 348 86% 81%; /* Rosewater */
+    --chart-5: 285 85% 82%; /* Mauve */
+  }
+
+  .dark {
+    --background: 224 21% 11%; /* Catppuccin Mocha Base */
+    --foreground: 220 16% 79%; /* Catppuccin Mocha Text */
+    --card: 223 20% 9%; /* Catppuccin Mocha Mantle */
+    --card-foreground: 220 16% 79%;
+    --popover: 223 20% 9%;
+    --popover-foreground: 220 16% 79%;
+    --primary: 258 70% 78%; /* Catppuccin Lavender */
+    --primary-foreground: 224 21% 11%;
+    --secondary: 224 19% 7%;
+    --secondary-foreground: 220 16% 79%;
+    --muted: 224 19% 7%;
+    --muted-foreground: 220 16% 65%;
+    --accent: 25 84% 74%; /* Catppuccin Peach */
+    --accent-foreground: 224 21% 11%;
+    --destructive: 3 74% 65%; /* Catppuccin Red */
+    --destructive-foreground: 224 21% 11%;
+    --border: 224 19% 7%; /* Catppuccin Crust */
+    --input: 224 19% 7%;
+    --ring: 258 70% 78%;
+    --chart-1: 258 70% 78%; /* Lavender */
+    --chart-2: 170 60% 65%; /* Teal */
+    --chart-3: 25 84% 74%; /* Peach */
+    --chart-4: 348 86% 81%; /* Rosewater */
+    --chart-5: 285 85% 82%; /* Mauve */
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    @apply bg-background text-foreground;
+    background-image: radial-gradient(circle at top, hsl(var(--primary) / 0.1), transparent 40%),
+                      radial-gradient(circle at bottom, hsl(var(--accent) / 0.1), transparent 40%);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+}
+
+@layer utilities {
+  .animate-blur-in {
+    animation: blur-in 1s ease-out forwards;
+  }
+
+  .animated-gradient-border {
+    position: relative;
+    z-index: 0;
+    overflow: hidden;
+    border-color: transparent !important;
+  }
+
+  .animated-gradient-border::before {
+    content: '';
+    position: absolute;
+    z-index: -2;
+    left: -50%;
+    top: -50%;
+    width: 200%;
+    height: 200%;
+    background-color: hsl(var(--card));
+    background-repeat: no-repeat;
+    background-size: 50% 50%, 50% 50%;
+    background-position: 0 0, 100% 0, 100% 100%, 0 100%;
+    background-image: conic-gradient(from 270deg at 50% 50%, hsl(var(--accent)) 0%, hsl(var(--primary)) 50%, hsl(var(--accent)) 100%);
+    animation: rotate 4s linear infinite;
+    opacity: 0;
+    transition: opacity 0.3s ease-in-out;
+  }
+  
+  .animated-gradient-border:hover::before {
+    opacity: 1;
+  }
+
+  .animated-gradient-border::after {
+    content: '';
+    position: absolute;
+    z-index: -1;
+    left: 2px;
+    top: 2px;
+    width: calc(100% - 4px);
+    height: calc(100% - 4px);
+    background: hsl(var(--card));
+    border-radius: calc(var(--radius) - 2px);
+  }
+}
